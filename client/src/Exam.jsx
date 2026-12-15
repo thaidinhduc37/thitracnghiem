@@ -27,42 +27,52 @@ function StartForm({ cfg, onStart }) {
   }
 
   return (
-    <div className="split">
-      <section className="intro">
-        <p className="eyebrow">Kỳ thi trực tuyến</p>
-        <h1>{cfg?.title || 'Thi trắc nghiệm'}</h1>
-        <p className="lead">Nhập thông tin cá nhân để bắt đầu. Hệ thống ghi nhận kết quả và xếp hạng ngay sau khi bạn nộp bài.</p>
-        <dl className="facts">
-          <div><dt>Số câu</dt><dd>{cfg?.numQuestions ?? '—'}</dd></div>
-          <div><dt>Thời gian</dt><dd>{cfg?.durationMin ?? '—'} phút</dd></div>
-          <div><dt>Số lần thi</dt><dd>1</dd></div>
-        </dl>
-        <ul className="rules">
-          <li>Mỗi người (họ tên, ngày sinh, đơn vị) chỉ được thi một lần.</li>
-          <li>Thứ tự câu hỏi và đáp án được xáo ngẫu nhiên.</li>
-          <li>Hết giờ, bài làm được nộp tự động.</li>
-        </ul>
+    <>
+      <section className="hero">
+        <div className="wrap hero-in">
+          <div>
+            <p className="eyebrow">Cuộc thi trực tuyến</p>
+            <h1>{cfg?.title || 'Thi trắc nghiệm'}</h1>
+            <p className="lead">Nhập thông tin cá nhân để bắt đầu. Kết quả và thứ hạng được ghi nhận ngay sau khi bạn nộp bài.</p>
+            <dl className="facts">
+              <div><dt>Số câu</dt><dd>{cfg?.numQuestions ?? '—'}</dd></div>
+              <div><dt>Thời gian</dt><dd>{cfg?.durationMin ?? '—'}′</dd></div>
+              <div><dt>Số lần thi</dt><dd>1</dd></div>
+            </dl>
+          </div>
+
+          <form className="card" onSubmit={submit}>
+            <h2>Thông tin thí sinh</h2>
+            <label>Họ và tên
+              <input value={f.name} onChange={set('name')} placeholder="Nguyễn Văn A" required maxLength={80} autoComplete="name" />
+            </label>
+            <label>Ngày sinh
+              <input type="date" value={f.dob} onChange={set('dob')} required max={new Date().toISOString().slice(0, 10)} />
+            </label>
+            <label>Đơn vị
+              <select value={f.unit} onChange={set('unit')} required>
+                <option value="" disabled>-- Chọn đơn vị --</option>
+                {(cfg?.units || []).map((u) => <option key={u} value={u}>{u}</option>)}
+              </select>
+            </label>
+            {err && <div className={dup ? 'alert warn' : 'alert'} role="alert">{dup && <strong>Đã có bài thi. </strong>}{err}</div>}
+            <button className="btn" disabled={busy || !cfg?.bank}>{busy ? 'Đang chuẩn bị…' : 'Vào thi'}</button>
+            {cfg && !cfg.bank && <p className="muted small">Chưa có câu hỏi trong ngân hàng.</p>}
+          </form>
+        </div>
       </section>
 
-      <form className="card" onSubmit={submit}>
-        <h2>Thông tin thí sinh</h2>
-        <label>Họ và tên
-          <input value={f.name} onChange={set('name')} placeholder="Nguyễn Văn A" required maxLength={80} autoComplete="name" />
-        </label>
-        <label>Ngày sinh
-          <input type="date" value={f.dob} onChange={set('dob')} required max={new Date().toISOString().slice(0, 10)} />
-        </label>
-        <label>Đơn vị
-          <select value={f.unit} onChange={set('unit')} required>
-            <option value="" disabled>-- Chọn đơn vị --</option>
-            {(cfg?.units || []).map((u) => <option key={u} value={u}>{u}</option>)}
-          </select>
-        </label>
-        {err && <div className={dup ? 'alert warn' : 'alert'} role="alert">{dup && <strong>Đã có bài thi. </strong>}{err}</div>}
-        <button className="btn" disabled={busy || !cfg?.bank}>{busy ? 'Đang chuẩn bị…' : 'Vào thi'}</button>
-        {cfg && !cfg.bank && <p className="muted small">Chưa có câu hỏi trong ngân hàng.</p>}
-      </form>
-    </div>
+      <section className="rules">
+        <div className="wrap">
+          <h2>Thể lệ</h2>
+          <ol className="rule-list">
+            <li>Mỗi người (họ tên, ngày sinh, đơn vị) chỉ được thi <strong>một lần</strong>.</li>
+            <li>Thứ tự câu hỏi và các đáp án được <strong>xáo ngẫu nhiên</strong> cho từng thí sinh.</li>
+            <li>Hết giờ, bài làm được <strong>nộp tự động</strong>. Lỡ tải lại trang, nhập lại đúng thông tin để làm tiếp.</li>
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -105,11 +115,13 @@ function Running({ st, onDone }) {
   };
 
   return (
-    <div className="exam">
+    <div className="wrap exam">
       <div className="exam-bar">
         <div><span className="muted">Thí sinh</span> <strong>{st.name}</strong></div>
         <div className={'timer' + (left < 60000 ? ' low' : '')}>{fmtTime(Math.max(0, left))}</div>
       </div>
+
+      <div className="bar"><i style={{ width: (answered / questions.length) * 100 + '%' }} /></div>
 
       <div className="exam-grid">
         <section className="card q">
@@ -172,11 +184,11 @@ function Result({ r, onReset }) {
   useEffect(() => { if (sec <= 0) onReset(); }, [sec]);
 
   return (
-    <div className="result card">
+    <div className="wrap"><div className="result card">
       <p className="eyebrow">Kết quả bài thi</p>
       <h1>{r.name}</h1>
       <p className="muted">{r.unit}</p>
-      <div className="score"><span>{r.score}</span><small>/ {r.total} câu đúng</small></div>
+      <div className="ring" style={{ '--p': (r.score / r.total) * 100 }}><div><span>{r.score}</span><small>/ {r.total} câu đúng</small></div></div>
       <dl className="facts">
         <div><dt>Thứ hạng</dt><dd>{r.rank} / {r.participants}</dd></div>
         <div><dt>Thời gian làm</dt><dd>{fmtTime(r.durationMs)}</dd></div>
@@ -186,6 +198,6 @@ function Result({ r, onReset }) {
         <button className="btn" onClick={onReset}>Thí sinh tiếp theo</button>
       </div>
       <p className="muted small">Tự quay về màn hình nhập thông tin sau {Math.max(sec, 0)} giây.</p>
-    </div>
+    </div></div>
   );
 }

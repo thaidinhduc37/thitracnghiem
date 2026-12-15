@@ -15,7 +15,7 @@ export default function Leaderboard() {
     .filter((r) => !q || (r.name + ' ' + r.unit).toLowerCase().includes(q.toLowerCase()));
 
   return (
-    <div>
+    <div className="page">
       <div className="head">
         <div><p className="eyebrow">Cập nhật tự động</p><h1>Bảng xếp hạng</h1></div>
         <input className="search" placeholder="Tìm theo tên hoặc đơn vị" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -28,11 +28,11 @@ export default function Leaderboard() {
       </dl>
       <div className="tablewrap card flush">
         <table>
-          <thead><tr><th className="r">Hạng</th><th>Họ và tên</th><th>Đơn vị</th><th className="r">Điểm</th><th className="r">Thời gian</th></tr></thead>
+          <thead><tr><th>Hạng</th><th>Họ và tên</th><th>Đơn vị</th><th className="r">Điểm</th><th className="r">Thời gian</th></tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.rank} className={r.rank <= 3 && !q ? 'top' + r.rank : ''}>
-                <td className="r rank">{r.rank}</td><td>{r.name}</td><td>{r.unit}</td>
+              <tr key={r.rank} className={r.rank === 1 && !q ? 'top1' : ''}>
+                <td className="rank"><span className={'badge' + (r.rank <= 3 && !q ? ' b' + r.rank : '')}>{r.rank}</span></td><td><strong>{r.name}</strong></td><td>{r.unit}</td>
                 <td className="r"><strong>{r.score}</strong>/{r.total}</td><td className="r">{fmtTime(r.durationMs)}</td>
               </tr>
             ))}
