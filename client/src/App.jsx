@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import Exam from './Exam.jsx';
 import Leaderboard from './Leaderboard.jsx';
-import Admin from './Admin.jsx';
 
 const useHash = () => {
   const [h, setH] = useState(location.hash.slice(1) || '/');
@@ -17,7 +16,7 @@ const useHash = () => {
 export default function App() {
   const route = useHash();
   const [cfg, setCfg] = useState(null);
-  useEffect(() => { api('/config').then((c) => { setCfg(c); document.title = c.title; }).catch(() => {}); }, []);
+  useEffect(() => { api('config').then((c) => { setCfg(c); document.title = c.title; }).catch(() => {}); }, []);
 
   return (
     <>
@@ -32,12 +31,8 @@ export default function App() {
       </header>
       <main className="wrap">
         {route === '/ranking' ? <Leaderboard />
-          : route === '/admin' ? <Admin />
           : <Exam cfg={cfg} />}
       </main>
-      <footer className="wrap foot">
-        <a href="#/admin">Quản trị</a>
-      </footer>
     </>
   );
 }

@@ -1,7 +1,9 @@
 node_modules/
 client/dist/
-server/data/*.db
-server/data/*.db-*
+client/.env
+client/.env.local
+*.log
 bộ câu hỏi/
 bộ câu hỏi.zip
-*.log
+apps-script/cauhoi.csv
+server/

@@ -22,7 +22,7 @@ function StartForm({ cfg, onStart }) {
   async function submit(e) {
     e.preventDefault();
     setBusy(true); setErr('');
-    try { onStart(await api('/start', { method: 'POST', body: f })); }
+    try { onStart(await api('start', f)); }
     catch (x) { setErr(x.message); setDup(x.status === 409); setBusy(false); }
   }
 
@@ -74,6 +74,7 @@ function Running({ st, onDone }) {
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const sent = useRef(false);
+  const ansRef = useRef(ans); ansRef.current = ans;
   const q = questions[i];
   const answered = Object.keys(ans).length;
 
@@ -81,7 +82,7 @@ function Running({ st, onDone }) {
     if (sent.current) return;
     sent.current = true; setBusy(true);
     for (let n = 0; n < 4; n++) {
-      try { onDone(await api('/finish', { method: 'POST', body: { token: st.token } })); return; }
+      try { onDone(await api('finish', { token: st.token, answers: ansRef.current })); return; }
       catch { await new Promise((r) => setTimeout(r, 1500)); }
     }
     sent.current = false; setBusy(false);
@@ -100,7 +101,7 @@ function Running({ st, onDone }) {
 
   const pick = (v) => {
     setAns((a) => ({ ...a, [q.id]: v }));
-    api('/answer', { method: 'POST', body: { token: st.token, qid: q.id, value: v } }).catch(() => {});
+    api('answer', { token: st.token, qid: q.id, value: v }).catch(() => {});
   };
 
   return (

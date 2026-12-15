@@ -5,9 +5,9 @@ export default function Leaderboard() {
   const [d, setD] = useState(null);
   const [q, setQ] = useState('');
   useEffect(() => {
-    const load = () => api('/leaderboard').then(setD).catch(() => {});
+    const load = () => api('leaderboard').then(setD).catch(() => {});
     load();
-    const id = setInterval(load, 8000);
+    const id = setInterval(load, 15000);
     return () => clearInterval(id);
   }, []);
   if (!d) return <p className="muted pad">Đang tải…</p>;
