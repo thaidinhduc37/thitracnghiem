@@ -63,13 +63,19 @@ function StartForm({ cfg, onStart }) {
       </section>
 
       <section className="rules">
-        <div className="wrap">
-          <h2>Thể lệ</h2>
-          <ol className="rule-list">
-            <li>Mỗi người (họ tên, ngày sinh, đơn vị) chỉ được thi <strong>một lần</strong>.</li>
-            <li>Thứ tự câu hỏi và các đáp án được <strong>xáo ngẫu nhiên</strong> cho từng thí sinh.</li>
-            <li>Hết giờ, bài làm được <strong>nộp tự động</strong>. Lỡ tải lại trang, nhập lại đúng thông tin để làm tiếp.</li>
-          </ol>
+        <div className="wrap rules-in">
+          <figure className="photo">
+            <img src="/nen.jpg" alt="Chủ tịch Hồ Chí Minh làm việc" />
+            <figcaption>Chủ tịch Hồ Chí Minh làm việc (Ảnh: TTXVN)</figcaption>
+          </figure>
+          <div>
+            <h2>Thể lệ</h2>
+            <ol className="rule-list">
+              <li>Mỗi người (họ tên, ngày sinh, đơn vị) chỉ được thi <strong>một lần</strong>.</li>
+              <li>Thứ tự câu hỏi và các đáp án được <strong>xáo ngẫu nhiên</strong> cho từng thí sinh.</li>
+              <li>Hết giờ, bài làm được <strong>nộp tự động</strong>. Lỡ tải lại trang, nhập lại đúng thông tin để làm tiếp.</li>
+            </ol>
+          </div>
         </div>
       </section>
     </>
